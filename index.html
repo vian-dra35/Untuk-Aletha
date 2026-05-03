@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Buat Aletha ♡</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Varela+Round&family=Pacifico&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #ffe5ec;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Varela Round', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Dekorasi Lucu di Background */
+        .decor {
+            position: fixed;
+            font-size: 2rem;
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(20deg); }
+        }
+
+        /* Container Surat */
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 380px;
+            padding: 40px 25px;
+            border-radius: 40px;
+            box-shadow: 0 15px 0 #ffb3c1; /* Shadow tebal ala kartun */
+            border: 4px solid #ff4d6d;
+            text-align: center;
+            position: relative;
+            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); }
+            100% { transform: scale(1); }
+        }
+
+        .sticker {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            filter: drop-shadow(0 5px 0 #ffb3c1);
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff4d6d;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        .bubble {
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 20px;
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        /* Area Tombol */
+        .btn-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 60px;
+        }
+
+        button {
+            width: 130px;
+            height: 55px;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Varela Round', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .btn-suka {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 6px 0 #c9184a;
+        }
+
+        .btn-suka:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #c9184a;
+        }
+
+        .btn-gak {
+            background: #ffccd5;
+            color: #ff4d6d;
+            box-shadow: 0 6px 0 #ff8fa3;
+            position: relative;
+        }
+
+        /* Musik Control */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            border: 3px solid #ff4d6d;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        /* Hasil Akhir */
+        #celebration { display: none; }
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(540deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dekorasi Bertebaran -->
+    <div class="decor" style="top:10%; left:10%;">✨</div>
+    <div class="decor" style="top:20%; right:15%; animation-delay: 1s;">🌈</div>
+    <div class="decor" style="bottom:15%; left:15%; animation-delay: 2s;">🍓</div>
+    <div class="decor" style="bottom:20%; right:10%; animation-delay: 3s;">🎀</div>
+
+    <div class="music-player" onclick="togglePlay()">
+        <span id="mIcon">🎵</span> <span style="font-size: 0.8rem; font-weight: bold; color: #ff4d6d;">Musik Aletha</span>
+    </div>
+
+    <audio id="lagu" loop>
+        <source src="indah.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <div class="sticker">🍓</div>
+        
+        <div id="quest">
+            <h1>Hai Aletha!</h1>
+            <div class="bubble">
+                Ada sesuatu yang mau aku bilang. Kamu itu bikin hari-hari terasa lebih hangat. Kadang hal kecil dari kamu bisa bikin aku senyum sendiri. Jadi… aku mau tanya sesuatu.
+            </div>
+            
+            <div class="btn-area">
+                <button class="btn-suka" onclick="yes()">Suka aku</button>
+                <button class="btn-gak" id="noBtn" onmouseover="dodge()" ontouchstart="dodge()">nggak suka</button>
+            </div>
+        </div>
+
+        <div id="celebration">
+            <h1>Yeay! ♡</h1>
+            <div class="bubble" style="font-weight: bold; color: #ff4d6d; font-size: 1.2rem;">
+                Sekarang aku senyum terus! <br> Makasih yaa 🥰
+            </div>
+            <div style="font-size: 80px; animation: float 2s infinite alternate;">🐣</div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('lagu');
+        const noBtn = document.getElementById('noBtn');
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                document.getElementById('mIcon').innerText = "🌸";
+            } else {
+                audio.pause();
+                document.getElementById('mIcon').innerText = "🎵";
+            }
+        }
+
+        function dodge() {
+            // Suara lucu atau getaran
+            if (navigator.vibrate) navigator.vibrate(50);
+
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+            
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+            noBtn.style.zIndex = "999";
+        }
+
+        function yes() {
+            document.getElementById('quest').style.display = 'none';
+            document.getElementById('celebration').style.display = 'block';
+            document.querySelector('.sticker').innerText = '💝';
+            
+            // Hujan Bunga & Hati
+            const items = ['❤️', '✨', '🌸', '🍭', '🍓'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const item = document.createElement('div');
+                    item.className = 'confetti';
+                    item.innerText = items[Math.floor(Math.random() * items.length)];
+                    item.style.left = Math.random() * 100 + "vw";
+                    item.style.top = "-5vh";
+                    item.style.fontSize = (Math.random() * 20 + 20) + "px";
+                    document.body.appendChild(item);
+                    setTimeout(() => item.remove(), 3000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
